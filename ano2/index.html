@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Física B — 2º Ano EM • Aulas Visuais, Simuladores Ópticos e Questões (ADEMF 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #FFFFFF;
+      color: #0f172a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .page-shell {
+      width: 100%;
+      padding: 20px 28px 56px 28px;
+      background-color: #FFFFFF;
+    }
+    .math-box-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .math-box {
+      width: fit-content;
+      max-width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      white-space: nowrap;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+    .card-box {
+      background-color: #FFFFFF;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    .topic-tab {
+      padding: 10px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .topic-tab:hover {
+      background-color: #f1f5f9;
+    }
+    .topic-tab.active {
+      background-color: #0f172a;
+      color: #FFFFFF;
+      border-color: #0f172a;
+    }
+    .sub-tab {
+      padding: 8px 16px;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: #1e293b;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background-color: #f8fafc;
+      border-color: #64748b;
+    }
+    .opt-correct {
+      background-color: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+      font-weight: 500;
+    }
+    .opt-wrong {
+      background-color: #fef2f2 !important;
+      border-color: #dc2626 !important;
+      color: #991b1b !important;
+    }
+    table.clean-table {
+      border-collapse: collapse;
+      margin: 12px auto;
+      font-size: 0.92rem;
+    }
+    table.clean-table th, table.clean-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    table.clean-table th {
+      background-color: #f8fafc;
+      font-weight: 600;
+    }
+    .svg-frame {
+      width: 100%;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Cabeçalho Institucional -->
+    <header class="border-b border-slate-300 pb-4 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Colégio Espaço Aberto • ADEMF 2026 • Física B • 2º Ano EM
+          </div>
+          <h1 class="text-2xl font-bold text-slate-900 mt-1">
+            Aulas Ilustradas, Laboratório Óptico Interativo e Questões
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Material visual com diagramas físicos, animações de propagação, traçado de raios em tempo real para espelhos e lentes e 5 questões por módulo.
+          </p>
+        </div>
+        <div class="px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-700 font-medium">
+          Professor: Everton Castro • Turno: Manhã
+        </div>
+      </div>
+
+      <!-- Navegação Principal entre os 4 Tópicos -->
+      <nav class="flex flex-wrap gap-2.5 mt-5" id="topic-nav">
+        <button class="topic-tab active" onclick="selectTopic(1)" id="btn-topic-1">
+          1º Bim • Trocas de Energia Térmica
+        </button>
+        <button class="topic-tab" onclick="selectTopic(2)" id="btn-topic-2">
+          2º Bim • Ondas Sonoras e Eletromagnéticas
+        </button>
+        <button class="topic-tab" onclick="selectTopic(3)" id="btn-topic-3">
+          3º Bim • Fenômenos Ondulatórios
+        </button>
+        <button class="topic-tab" onclick="selectTopic(4)" id="btn-topic-4">
+          4º Bim • Espelhos Esféricos e Lentes
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TÓPICO 1: TROCAS DE ENERGIA TÉRMICA (1º BIM - FGB 5, MÓD 1)            -->
+    <!-- ===================================================================== -->
+    <section id="topic-1" class="topic-section">
+      <div class="flex items-center justify-between border-b border-slate-200 mb-5">
+        <div class="flex gap-4">
+          <button class="sub-tab active" id="t1-tab-aula" onclick="switchSubTab(1, 'aula')">Aula Visual e Simulador Térmico</button>
+          <button class="sub-tab" id="t1-tab-questoes" onclick="switchSubTab(1, 'questoes')">Questões (5)</button>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">1º Bimestre • FGB 5 • Módulo 1 (pp. 399–411)</span>
+      </div>
+
+      <!-- ABA AULA - TÓPICO 1 -->
+      <div id="t1-content-aula">
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">1. Fluxo de Calor, Calor Sensível e Curva de Aquecimento</h2>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            O <strong>calor ($Q$)</strong> flui espontaneamente do corpo de maior temperatura para o de menor temperatura até que ambos atinjam o <strong>equilíbrio térmico</strong>. Ao fornecer calor continuamente a uma substância pura, alternam-se etapas de variação de temperatura (<strong>calor sensível</strong>) e patamares de mudança de fase a temperatura constante (<strong>calor latente</strong>).
+          </p>
+
+          <!-- Ilustração SVG: Fluxo de Calor + Curva de Aquecimento -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 my-4">
+            <div class="svg-frame flex-col">
+              <div class="text-xs font-bold text-slate-700 mb-2">Esquema de Equilíbrio Térmico ($Q_{\text{cedido}} + Q_{\text{recebido}} = 0$)</div>
+              <svg viewBox="0 0 420 180" class="w-full max-w-md h-auto">
+                <!-- Corpo Quente -->
+                <rect x="25" y="42" width="110" height="86" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                <text x="80" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">Corpo A</text>
+                <text x="80" y="95" text-anchor="middle" font-size="12" fill="#b91c1c">T_A = 90 °C</text>
+                <text x="80" y="114" text-anchor="middle" font-size="10" fill="#7f1d1d">(Cede calor)</text>
+
+                <!-- Seta de Calor -->
+                <path d="M 148 85 L 258 85" stroke="#ea580c" stroke-width="4" stroke-dasharray="6,4"/>
+                <polygon points="270,85 254,76 254,94" fill="#ea580c"/>
+                <rect x="165" y="52" width="88" height="22" rx="6" fill="#ffedd5" stroke="#f97316"/>
+                <text x="209" y="67" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">Calor (Q)</text>
+
+                <!-- Corpo Frio -->
+                <rect x="285" y="42" width="110" height="86" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="340" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">Corpo B</text>
+                <text x="340" y="95" text-anchor="middle" font-size="12" fill="#1d4ed8">T_B = 20 °C</text>
+                <text x="340" y="114" text-anchor="middle" font-size="10" fill="#1e3a8a">(Recebe calor)</text>
+
+                <!-- Rodapé Equilíbrio -->
+                <rect x="75" y="142" width="270" height="26" rx="6" fill="#ecfdf5" stroke="#059669"/>
+                <text x="210" y="159" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">Equilíbrio Térmico: T_A = T_B = T_equilíbrio</text>
+              </svg>
+            </div>
+
+            <div class="svg-frame flex-col">
+              <div class="text-xs font-bold text-slate-700 mb-2">Curva de Aquecimento (Sensível vs. Latente)</div>
+              <svg viewBox="0 0 420 180" class="w-full max-w-md h-auto">
+                <!-- Eixos -->
+                <line x1="50" y1="150" x2="395" y2="150" stroke="#334155" stroke-width="2"/>
+                <line x1="50" y1="150" x2="50" y2="18" stroke="#334155" stroke-width="2"/>
+                <text x="385" y="166" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">Calor Q (cal)</text>
+                <text x="42" y="25" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">T (°C)</text>
+
+                <!-- Linha da Curva -->
+                <polyline points="50,140 110,105 190,105 280,50 370,50" fill="none" stroke="#2563eb" stroke-width="3"/>
+                <!-- Rótulos das etapas -->
+                <text x="72" y="114" font-size="10" font-weight="bold" fill="#1d4ed8" transform="rotate(-30 72,114)">Sólido</text>
+                <text x="150" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">Fusão (Q = m·L)</text>
+                <text x="225" y="70" font-size="10" font-weight="bold" fill="#1d4ed8" transform="rotate(-32 225,70)">Líquido</text>
+                <text x="325" y="41" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">Ebulição (Q = m·L)</text>
+
+                <!-- Pontos -->
+                <circle cx="110" cy="105" r="3.5" fill="#dc2626"/>
+                <circle cx="190" cy="105" r="3.5" fill="#dc2626"/>
+                <circle cx="280" cy="50" r="3.5" fill="#dc2626"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="math-box-wrap">
+            <div class="math-box">
+              $\text{Calor Sensível: } Q = m \cdot c \cdot \Delta T \qquad \bigg| \qquad \text{Calor Latente: } Q = m \cdot L$
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">2. Laboratório Interativo de Calorimetria</h2>
+          <p class="text-xs text-slate-600 mb-3">
+            Ajuste a massa da amostra, a energia térmica fornecida e a variação de temperatura para visualizar o aquecimento do bloco e o cálculo do calor específico $c$.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
+            <div>
+              <label class="font-semibold text-slate-700">Massa $m$ (g): <span id="sim1-m-val" class="text-blue-700">250</span> g</label>
+              <input type="range" id="sim1-m" min="100" max="1000" step="50" value="250" oninput="updateSim1()" class="w-full mt-1">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Energia $Q$ (J): <span id="sim1-q-val" class="text-blue-700">5000</span> J</label>
+              <input type="range" id="sim1-q" min="1000" max="20000" step="500" value="5000" oninput="updateSim1()" class="w-full mt-1">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Variação $\Delta T$ (°C): <span id="sim1-dt-val" class="text-blue-700">40</span> °C</label>
+              <input type="range" id="sim1-dt" min="10" max="100" step="5" value="40" oninput="updateSim1()" class="w-full mt-1">
+            </div>
+          </div>
+
+          <!-- Termômetro e Bloco Visual Dinâmico -->
+          <div class="svg-frame mb-3">
+            <svg id="sim1-svg" viewBox="0 0 520 115" class="w-full max-w-xl h-auto">
+              <rect x="30" y="25" width="130" height="65" rx="8" id="sim1-block" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+              <text x="95" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff" id="sim1-block-txt">m = 250 g</text>
+              <text x="95" y="73" text-anchor="middle" font-size="11" fill="#ffffff" id="sim1-block-dt">ΔT = +40 °C</text>
+
+              <!-- Barra de Temperatura -->
+              <text x="200" y="34" font-size="11" font-weight="bold" fill="#334155">Termômetro (Elevação Térmica):</text>
+              <rect x="200" y="45" width="280" height="22" rx="11" fill="#e2e8f0" stroke="#94a3b8"/>
+              <rect x="200" y="45" width="112" height="22" rx="11" id="sim1-bar" fill="#ef4444"/>
+              <text x="340" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b" id="sim1-bar-lbl">20 °C → 60 °C (ΔT = 40 °C)</text>
+            </svg>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-center font-semibold text-slate-800" id="sim1-res">
+            Calor específico calculado: $c = 0{,}50\text{ J/(g}\cdot^\circ\text{C)}$ — Capacidade térmica: $C = 125\text{ J/}^\circ\text{C}$
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA QUESTÕES - TÓPICO 1 -->
+      <div id="t1-content-questoes" class="hidden">
+        <!-- Q1 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 1</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Em uma cozinha industrial, duas panelas de mesma massa — uma de cobre ($c = 0{,}092\text{ cal/g}\cdot^\circ\text{C}$) e outra de alumínio ($c = 0{,}22\text{ cal/g}\cdot^\circ\text{C}$) — são colocadas sobre bocas de fogão idênticas, recebendo exatamente a mesma quantidade de calor por minuto. Sobre o aquecimento dessas panelas, assinale a alternativa correta:
+          </p>
+          <div class="space-y-2" id="t1q1-opts">
+            <button class="opt-btn" onclick="checkQuiz('t1q1', 0, true)">A) A panela de cobre sofre uma elevação de temperatura mais rápida, pois possui menor calor específico.</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q1', 1, false)">B) A panela de alumínio aquece mais rápido por ter maior capacidade térmica.</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q1', 2, false)">C) Ambas sofrem exatamente a mesma variação de temperatura, pois possuem massas iguais.</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q1', 3, false)">D) O calor específico mede a quantidade total de calor armazenada no interior de cada panela.</button>
+          </div>
+          <div id="t1q1-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: A.</strong> Como $\Delta T = \frac{Q}{m \cdot c}$, para massas e calores iguais, a variação de temperatura é inversamente proporcional ao calor específico.
+          </div>
+        </div>
+
+        <!-- Q2 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 2</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um bloco metálico de $400\text{ g}$ a $120\,^\circ\text{C}$ é mergulhado em um calorímetro ideal contendo $200\text{ g}$ de água ($c_{\text{água}} = 1{,}0\text{ cal/g}\cdot^\circ\text{C}$) inicialmente a $20\,^\circ\text{C}$. Sabendo que o equilíbrio térmico é atingido a $40\,^\circ\text{C}$, qual é o calor específico do metal?
+          </p>
+          <div class="space-y-2" id="t1q2-opts">
+            <button class="opt-btn" onclick="checkQuiz('t1q2', 0, false)">A) $0{,}250\text{ cal/g}\cdot^\circ\text{C}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q2', 1, true)">B) $0{,}125\text{ cal/g}\cdot^\circ\text{C}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q2', 2, false)">C) $0{,}500\text{ cal/g}\cdot^\circ\text{C}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t1q2', 3, false)">D) $0{,}080\text{ cal/g}\cdot^\circ\text{C}$</button>
+          </div>
+          <div id="t1q2-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: B.</strong> $Q_{\text{metal}} + Q_{\text{água}} = 0 \implies 400 \cdot c \cdot (40 - 120) + 200 \cdot 1{,}0 \cdot (40 - 20) = 0 \implies -32000\,c + 4000 = 0 \implies c = 0{,}125\text{ cal/g}\cdot^\circ\text{C}$.
+          </div>
+        </div>
+
+        <!-- Q3 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 3</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um cubo de gelo de $50\text{ g}$ inicialmente a $-10\,^\circ\text{C}$ é aquecido até se transformar totalmente em água líquida a $0\,^\circ\text{C}$. Dados: $c_{\text{gelo}} = 0{,}5\text{ cal/g}\cdot^\circ\text{C}$ e $L_{\text{fusão}} = 80\text{ cal/g}$. Calcule a energia térmica total absorvida pelo gelo nesse processo.
+          </p>
+          <button onclick="toggleAns('t1q3-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t1q3-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p>1. Aquecimento do gelo de $-10\,^\circ\text{C}$ até $0\,^\circ\text{C}$: $Q_1 = m \cdot c_{\text{gelo}} \cdot \Delta T = 50 \cdot 0{,}5 \cdot 10 = 250\text{ cal}$.</p>
+            <p>2. Fusão completa a $0\,^\circ\text{C}$: $Q_2 = m \cdot L_f = 50 \cdot 80 = 4000\text{ cal}$.</p>
+            <p>3. Energia total absorvida: $Q_{\text{total}} = 250 + 4000 = \mathbf{4250\text{ cal}}$.</p>
+          </div>
+        </div>
+
+        <!-- Q4 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 4</div>
+          <p class="text-sm text-slate-800 mb-2">
+            Em um projeto para desenvolver embalagens térmicas sustentáveis, um grupo testa uma amostra de $400\text{ g}$ de um novo biopolímero isolante. Durante o ensaio, a amostra absorve $9\,600\text{ J}$ de energia térmica e sua temperatura sobe de $25\,^\circ\text{C}$ para $55\,^\circ\text{C}$. Considere que não houve perdas de calor para o ambiente.
+          </p>
+          <p class="text-sm text-slate-800 mb-3">
+            <strong>a)</strong> Calcule o calor específico do material em $\text{J/(g}\cdot^\circ\text{C)}$.<br>
+            <strong>b)</strong> Explique o significado físico do valor encontrado para o calor específico da amostra.
+          </p>
+          <button onclick="toggleAns('t1q4-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t1q4-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p><strong>a)</strong> $\Delta T = 55 - 25 = 30\,^\circ\text{C}$. Usando $Q = m \cdot c \cdot \Delta T$: $9600 = 400 \cdot c \cdot 30 \implies 12000\,c = 9600 \implies c = \mathbf{0{,}80\text{ J/(g}\cdot^\circ\text{C)}}$.</p>
+            <p><strong>b)</strong> Significa que cada $1\text{ g}$ desse biopolímero precisa absorver (ou ceder) $0{,}80\text{ J}$ de energia térmica para sofrer uma variação de temperatura de $1\,^\circ\text{C}$.</p>
+          </div>
+        </div>
+
+        <!-- Q5 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 5</div>
+          <p class="text-sm text-slate-800 mb-2">
+            Uma barra cerâmica de $150\text{ g}$ é submetida a uma fonte térmica controlada, recebendo $4\,500\text{ J}$ de energia e passando de $18\,^\circ\text{C}$ para $68\,^\circ\text{C}$.
+          </p>
+          <p class="text-sm text-slate-800 mb-3">
+            <strong>a)</strong> Determine o calor específico da cerâmica.<br>
+            <strong>b)</strong> Caso a massa da barra fosse dobrada ($300\text{ g}$) e recebesse a mesma energia de $4\,500\text{ J}$ a partir de $18\,^\circ\text{C}$, qual seria sua temperatura final?
+          </p>
+          <button onclick="toggleAns('t1q5-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t1q5-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p><strong>a)</strong> $\Delta T = 68 - 18 = 50\,^\circ\text{C} \implies c = \frac{4500}{150 \cdot 50} = \frac{4500}{7500} = \mathbf{0{,}60\text{ J/(g}\cdot^\circ\text{C)}}$.</p>
+            <p><strong>b)</strong> Com o dobro da massa, $\Delta T = \frac{4500}{300 \cdot 0{,}60} = 25\,^\circ\text{C}$. Logo, $T_{\text{final}} = 18 + 25 = \mathbf{43\,^\circ\text{C}}$.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TÓPICO 2: ONDAS SONORAS E ELETROMAGNÉTICAS (2º BIM - FGB 6, MÓD 4 E 5)-->
+    <!-- ===================================================================== -->
+    <section id="topic-2" class="topic-section hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 mb-5">
+        <div class="flex gap-4">
+          <button class="sub-tab active" id="t2-tab-aula" onclick="switchSubTab(2, 'aula')">Aula Visual e Simulador de Onda</button>
+          <button class="sub-tab" id="t2-tab-questoes" onclick="switchSubTab(2, 'questoes')">Questões (5)</button>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">2º Bimestre • FGB 6 • Módulos 4 e 5 (pp. 383–396)</span>
+      </div>
+
+      <!-- ABA AULA - TÓPICO 2 -->
+      <div id="t2-content-aula">
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">1. Ondas Longitudinais (Som) vs. Ondas Transversais (Luz)</h2>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Enquanto o <strong>som</strong> nos fluidos é uma onda mecânica <strong>longitudinal</strong> (as partículas do ar vibram na mesma direção da propagação, criando zonas de compressão e rarefação), as <strong>ondas eletromagnéticas</strong> são sempre <strong>transversais</strong> (campos elétrico $\vec{E}$ e magnético $\vec{B}$ oscilam perpendicularmente à propagação e viajam no vácuo).
+          </p>
+
+          <!-- Ilustração SVG Comparativa -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 my-4">
+            <div class="svg-frame flex-col">
+              <div class="text-xs font-bold text-slate-700 mb-2">Onda Sonora (Mecânica Longitudinal)</div>
+              <svg viewBox="0 0 420 155" class="w-full max-w-md h-auto">
+                <!-- Alto-falante -->
+                <polygon points="20,60 42,60 62,40 62,115 42,95 20,95" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+                <!-- Compressões e rarefações -->
+                <g stroke="#2563eb" stroke-width="2">
+                  <!-- Compressão 1 -->
+                  <line x1="82" y1="45" x2="82" y2="110"/><line x1="88" y1="45" x2="88" y2="110"/><line x1="94" y1="45" x2="94" y2="110"/><line x1="100" y1="45" x2="100" y2="110"/>
+                  <!-- Rarefação 1 -->
+                  <line x1="125" y1="45" x2="125" y2="110" stroke-opacity="0.45"/><line x1="150" y1="45" x2="150" y2="110" stroke-opacity="0.45"/>
+                  <!-- Compressão 2 -->
+                  <line x1="175" y1="45" x2="175" y2="110"/><line x1="181" y1="45" x2="181" y2="110"/><line x1="187" y1="45" x2="187" y2="110"/><line x1="193" y1="45" x2="193" y2="110"/>
+                  <!-- Rarefação 2 -->
+                  <line x1="218" y1="45" x2="218" y2="110" stroke-opacity="0.45"/><line x1="243" y1="45" x2="243" y2="110" stroke-opacity="0.45"/>
+                  <!-- Compressão 3 -->
+                  <line x1="268" y1="45" x2="268" y2="110"/><line x1="274" y1="45" x2="274" y2="110"/><line x1="280" y1="45" x2="280" y2="110"/><line x1="286" y1="45" x2="286" y2="110"/>
+                </g>
+                <!-- Cota Lambda -->
+                <line x1="91" y1="28" x2="184" y2="28" stroke="#dc2626" stroke-width="2"/>
+                <line x1="91" y1="22" x2="91" y2="34" stroke="#dc2626" stroke-width="2"/>
+                <line x1="184" y1="22" x2="184" y2="34" stroke="#dc2626" stroke-width="2"/>
+                <text x="137" y="21" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">λ (Comprimento de onda)</text>
+                <text x="91" y="130" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="bold">Compressão</text>
+                <text x="138" y="130" text-anchor="middle" font-size="10" fill="#64748b">Rarefação</text>
+                <text x="345" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Exige meio</text>
+                <text x="345" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">material</text>
+              </svg>
+            </div>
+
+            <div class="svg-frame flex-col">
+              <div class="text-xs font-bold text-slate-700 mb-2">Onda Eletromagnética (Transversal • Vácuo ou Meio)</div>
+              <svg viewBox="0 0 420 155" class="w-full max-w-md h-auto">
+                <!-- Eixo de propagação -->
+                <line x1="25" y1="80" x2="390" y2="80" stroke="#475569" stroke-width="1.5"/>
+                <polygon points="396,80 385,75 385,85" fill="#475569"/>
+                <!-- Onda E (vermelha) -->
+                <path d="M 35 80 Q 75 18, 115 80 T 195 80 T 275 80 T 355 80" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                <!-- Onda B (azul tracejada/inclinada) -->
+                <path d="M 35 80 Q 75 118, 115 80 T 195 80 T 275 80 T 355 80" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+                <!-- Vetores -->
+                <line x1="75" y1="80" x2="75" y2="49" stroke="#dc2626" stroke-width="2"/>
+                <line x1="75" y1="80" x2="75" y2="99" stroke="#2563eb" stroke-width="2"/>
+                <text x="85" y="42" font-size="11" font-weight="bold" fill="#dc2626">Campo E</text>
+                <text x="85" y="114" font-size="11" font-weight="bold" fill="#2563eb">Campo B</text>
+                <text x="355" y="138" text-anchor="end" font-size="10" font-weight="bold" fill="#065f46">c = 3,0 × 10⁸ m/s no vácuo</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="math-box-wrap">
+            <div class="math-box">$v = \lambda \cdot f \qquad \text{com} \qquad f = \dfrac{n_{\text{oscilações}}}{\Delta t} \qquad \text{e} \qquad T = \dfrac{1}{f}$</div>
+          </div>
+        </div>
+
+        <!-- Simulador Interativo de Onda -->
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">2. Simulador Interativo de Frequência ($f$) e Comprimento de Onda ($\lambda$)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-3">
+            <div>
+              <label class="font-semibold text-slate-700">Frequência $f$ (Hz): <span id="sim2-f-val" class="text-blue-700">4.0</span> Hz</label>
+              <input type="range" id="sim2-f" min="1" max="10" step="0.5" value="4" oninput="updateSim2()" class="w-full mt-1">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Velocidade da Onda $v$ (m/s): <span id="sim2-v-val" class="text-blue-700">2.0</span> m/s</label>
+              <input type="range" id="sim2-v" min="1" max="10" step="0.5" value="2" oninput="updateSim2()" class="w-full mt-1">
+            </div>
+          </div>
+          <div class="svg-frame mb-3">
+            <svg id="sim2-svg" viewBox="0 0 600 130" class="w-full max-w-2xl h-auto"></svg>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-center font-semibold text-slate-800" id="sim2-res">
+            Comprimento de onda: $\lambda = 0{,}50\text{ m}$ • Período: $T = 0{,}25\text{ s}$
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA QUESTÕES - TÓPICO 2 -->
+      <div id="t2-content-questoes" class="hidden">
+        <!-- Q1 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 1</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Durante um concerto, um violino e um piano emitem exatamente a mesma nota musical (Lá de $440\text{ Hz}$) com a mesma intensidade sonora, mas um ouvinte distingue claramente qual instrumento está tocando. A qualidade fisiológica do som que permite essa distinção e a grandeza física associada a ela são, respectivamente:
+          </p>
+          <div class="space-y-2" id="t2q1-opts">
+            <button class="opt-btn" onclick="checkQuiz('t2q1', 0, false)">A) Altura e frequência fundamental.</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q1', 1, false)">B) Intensidade sonora e amplitude da onda.</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q1', 2, true)">C) Timbre e forma da onda (composição de harmônicos).</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q1', 3, false)">D) Reverberação e velocidade do som no ar.</button>
+          </div>
+          <div id="t2q1-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: C.</strong> O timbre é determinado pelo formato resultante da superposição dos harmônicos próprios de cada instrumento.
+          </div>
+        </div>
+
+        <!-- Q2 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 2</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Uma emissora de rádio FM opera na frequência de $100\text{ MHz}$ ($1{,}0 \times 10^8\text{ Hz}$). Considerando que as ondas eletromagnéticas se propagam no ar com velocidade $c = 3{,}0 \times 10^8\text{ m/s}$, qual é o comprimento de onda $\lambda$ do sinal transmitido?
+          </p>
+          <div class="space-y-2" id="t2q2-opts">
+            <button class="opt-btn" onclick="checkQuiz('t2q2', 0, false)">A) $0{,}33\text{ m}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q2', 1, true)">B) $3{,}0\text{ m}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q2', 2, false)">C) $30\text{ m}$</button>
+            <button class="opt-btn" onclick="checkQuiz('t2q2', 3, false)">D) $300\text{ m}$</button>
+          </div>
+          <div id="t2q2-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: B.</strong> $\lambda = \frac{c}{f} = \frac{3{,}0 \times 10^8}{1{,}0 \times 10^8} = \mathbf{3{,}0\text{ m}}$.
+          </div>
+        </div>
+
+        <!-- Q3 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 3</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Em filmes de ficção científica, frequentemente se ouvem grandes explosões de naves espaciais no vácuo do espaço sideral. Do ponto de vista físico, explique por que um astronauta fora da nave poderia <strong>ver</strong> o clarão da explosão, mas jamais <strong>ouviria</strong> seu estrondo.
+          </p>
+          <button onclick="toggleAns('t2q3-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t2q3-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800">
+            A luz é uma <strong>onda eletromagnética</strong>, capaz de se propagar no vácuo sem precisar de suporte material. Já o som é uma <strong>onda mecânica</strong>, que depende da vibração de partículas de um meio material (como o ar) para se propagar; como o espaço é praticamente vácuo, não há transmissão sonora.
+          </div>
+        </div>
+
+        <!-- Q4 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 4</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um besouro pousado sobre uma folha na superfície tranquila de um açude bate as asas tocando a água <strong>cinco vezes</strong> durante um intervalo de tempo de <strong>$2{,}0\text{ segundos}$</strong>, gerando ondulações periódicas concêntricas. Sabendo que cada pulso mecânico se propaga na superfície da água com velocidade de $1{,}5\text{ m/s}$, calcule o comprimento de onda $\lambda$, em metros, das ondulações formadas.
+          </p>
+          <button onclick="toggleAns('t2q4-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t2q4-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p>1. Frequência das ondulações: $f = \frac{n}{\Delta t} = \frac{5}{2{,}0} = 2{,}5\text{ Hz}$.</p>
+            <p>2. Comprimento de onda: $v = \lambda \cdot f \implies 1{,}5 = \lambda \cdot 2{,}5 \implies \lambda = \frac{1{,}5}{2{,}5} = \mathbf{0{,}60\text{ m}}$.</p>
+          </div>
+        </div>
+
+        <!-- Q5 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 5</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Uma boia de sinalização marítima sobe e desce <strong>seis vezes</strong> a cada <strong>$3{,}0\text{ segundos}$</strong> devido à passagem de ondas regulares na superfície do mar. Se a velocidade de propagação dessas ondas na água é de $4{,}0\text{ m/s}$, determine o período $T$ de oscilação da boia e o comprimento de onda $\lambda$ das ondas marítimas.
+          </p>
+          <button onclick="toggleAns('t2q5-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t2q5-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p>1. Frequência: $f = \frac{6}{3{,}0} = 2{,}0\text{ Hz}$, logo o período é $T = \frac{1}{f} = \mathbf{0{,}50\text{ s}}$.</p>
+            <p>2. Comprimento de onda: $\lambda = \frac{v}{f} = \frac{4{,}0}{2{,}0} = \mathbf{2{,}0\text{ m}}$.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TÓPICO 3: FENÔMENOS ONDULATÓRIOS (3º BIM - FGB 7, MÓD 6)              -->
+    <!-- ===================================================================== -->
+    <section id="topic-3" class="topic-section hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 mb-5">
+        <div class="flex gap-4">
+          <button class="sub-tab active" id="t3-tab-aula" onclick="switchSubTab(3, 'aula')">Aula Visual e Ilustrações</button>
+          <button class="sub-tab" id="t3-tab-questoes" onclick="switchSubTab(3, 'questoes')">Questões (5)</button>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">3º Bimestre • FGB 7 • Módulo 6 (pp. 350–374)</span>
+      </div>
+
+      <!-- ABA AULA - TÓPICO 3 -->
+      <div id="t3-content-aula">
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">Galeria Visual dos Fenômenos Ondulatórios</h2>
+          <p class="text-sm text-slate-700 leading-relaxed mb-4">
+            Observe nos diagramas abaixo como uma onda se comporta ao encontrar obstáculos, mudar de meio, atravessar fendas ou superpor-se a outra onda:
+          </p>
+
+          <!-- Grade de 6 Ilustrações SVG dos Fenômenos Ondulatórios -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- 1. Reflexão -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">1. Reflexão (Eco / Reverberação)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <rect x="20" y="105" width="220" height="10" fill="#64748b"/>
+                <line x1="130" y1="20" x2="130" y2="105" stroke="#94a3b8" stroke-dasharray="4,3"/>
+                <line x1="55" y1="25" x2="130" y2="105" stroke="#2563eb" stroke-width="2.5"/>
+                <polygon points="130,105 119,98 125,92" fill="#2563eb"/>
+                <line x1="130" y1="105" x2="205" y2="25" stroke="#dc2626" stroke-width="2.5"/>
+                <polygon points="205,25 194,32 200,38" fill="#dc2626"/>
+                <text x="115" y="55" font-size="11" font-weight="bold" fill="#2563eb">θ_i</text>
+                <text x="136" y="55" font-size="11" font-weight="bold" fill="#dc2626">θ_r</text>
+                <text x="130" y="16" text-anchor="middle" font-size="10" fill="#475569">Normal (θ_i = θ_r)</text>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Retorno ao mesmo meio mantendo $v$, $f$ e $\lambda$ constantes. No ar, o eco ocorre quando $\Delta t \ge 0{,}1\text{ s}$ ($d \ge 17\text{ m}$).
+              </p>
+            </div>
+
+            <!-- 2. Refração -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">2. Refração (Mudança de Meio)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <rect x="0" y="65" width="260" height="65" fill="#dbeafe" fill-opacity="0.65"/>
+                <line x1="0" y1="65" x2="260" y2="65" stroke="#0284c7" stroke-width="1.5"/>
+                <line x1="130" y1="10" x2="130" y2="120" stroke="#94a3b8" stroke-dasharray="4,3"/>
+                <line x1="60" y1="12" x2="130" y2="65" stroke="#2563eb" stroke-width="2.5"/>
+                <line x1="130" y1="65" x2="170" y2="120" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="12" y="25" font-size="10" font-weight="bold" fill="#334155">Meio 1 (Ar • v₁, λ₁)</text>
+                <text x="12" y="115" font-size="10" font-weight="bold" fill="#0369a1">Meio 2 (Água • v₂, λ₂)</text>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Altera <strong>velocidade ($v$)</strong> e <strong>comprimento de onda ($\lambda$)</strong>, com desvio angular. A <strong>frequência ($f$) não muda</strong>.
+              </p>
+            </div>
+
+            <!-- 3. Difração -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">3. Difração (Contorno de Obstáculo)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <!-- Frentes planas -->
+                <line x1="30" y1="20" x2="30" y2="110" stroke="#2563eb" stroke-width="2"/>
+                <line x1="55" y1="20" x2="55" y2="110" stroke="#2563eb" stroke-width="2"/>
+                <line x1="80" y1="20" x2="80" y2="110" stroke="#2563eb" stroke-width="2"/>
+                <!-- Anteparo com fenda -->
+                <rect x="105" y="5" width="10" height="47" fill="#334155"/>
+                <rect x="105" y="78" width="10" height="47" fill="#334155"/>
+                <!-- Frentes circulares difratadas -->
+                <path d="M 115 48 A 22 22 0 0 1 115 82" fill="none" stroke="#dc2626" stroke-width="2"/>
+                <path d="M 115 32 A 42 42 0 0 1 115 98" fill="none" stroke="#dc2626" stroke-width="2"/>
+                <path d="M 115 16 A 62 62 0 0 1 115 114" fill="none" stroke="#dc2626" stroke-width="2"/>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Espalhamento ao passar por fendas ou contornar bordas (por isso ouvimos alguém atrás de um muro). Mais nítida se $d \approx \lambda$.
+              </p>
+            </div>
+
+            <!-- 4. Interferência -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">4. Interferência (Superposição)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <line x1="15" y1="65" x2="245" y2="65" stroke="#94a3b8" stroke-width="1"/>
+                <!-- Construtiva -->
+                <path d="M 20 65 Q 45 20, 70 65 T 120 65" fill="none" stroke="#059669" stroke-width="2.5"/>
+                <text x="70" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">Construtiva (2A)</text>
+                <!-- Destrutiva -->
+                <line x1="140" y1="65" x2="235" y2="65" stroke="#dc2626" stroke-width="3"/>
+                <text x="188" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">Destrutiva (0)</text>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Superposição em fase gera reforço (<strong>construtiva</strong>); em oposição de fase gera cancelamento (<strong>destrutiva</strong>).
+              </p>
+            </div>
+
+            <!-- 5. Polarização -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">5. Polarização (Só Transversais)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <!-- Luz não polarizada -->
+                <circle cx="48" cy="65" r="24" fill="none" stroke="#94a3b8" stroke-dasharray="3,2"/>
+                <line x1="48" y1="38" x2="48" y2="92" stroke="#2563eb" stroke-width="2"/>
+                <line x1="22" y1="65" x2="74" y2="65" stroke="#2563eb" stroke-width="2"/>
+                <line x1="30" y1="47" x2="66" y2="83" stroke="#2563eb" stroke-width="1.5"/>
+                <!-- Filtro Polarizador -->
+                <rect x="115" y="22" width="24" height="86" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+                <line x1="127" y1="30" x2="127" y2="100" stroke="#0f172a" stroke-width="2"/>
+                <!-- Luz Polarizada -->
+                <line x1="195" y1="35" x2="195" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+                <polygon points="195,30 191,39 199,39" fill="#dc2626"/>
+                <polygon points="195,100 191,91 199,91" fill="#dc2626"/>
+                <text x="195" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#991b1b">Plano Único</text>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Filtra um único plano de vibração. Ocorre apenas em ondas <strong>transversais</strong> (luz); ondas sonoras longitudinais não polarizam.
+              </p>
+            </div>
+
+            <!-- 6. Efeito Doppler -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">6. Efeito Doppler (Movimento)</h3>
+              <svg viewBox="0 0 260 130" class="w-full bg-white rounded-lg border border-slate-200 mb-2">
+                <!-- Frentes comprimidas à direita -->
+                <circle cx="155" cy="65" r="16" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                <circle cx="145" cy="65" r="32" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                <circle cx="135" cy="65" r="48" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+                <!-- Fonte se movendo -> -->
+                <circle cx="165" cy="65" r="7" fill="#1d4ed8"/>
+                <line x1="173" y1="65" x2="198" y2="65" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="203,65 195,61 195,69" fill="#1d4ed8"/>
+                <text x="225" y="45" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Agudo</text>
+                <text x="225" y="57" text-anchor="middle" font-size="9" fill="#dc2626">(f maior)</text>
+                <text x="38" y="45" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">Grave</text>
+                <text x="38" y="57" text-anchor="middle" font-size="9" fill="#2563eb">(f menor)</text>
+              </svg>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Aproximação comprime as frentes de onda (frequência aparente <strong>maior/aguda</strong>); afastamento alonga (frequência <strong>menor/grave</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA QUESTÕES - TÓPICO 3 -->
+      <div id="t3-content-questoes" class="hidden">
+        <!-- Q1 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 1</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Óculos de sol polarizados são muito utilizados por motoristas e pescadores para reduzir o ofuscamento causado pela luz refletida no asfalto ou na superfície da água. Esse recurso tecnológico só funciona com a luz porque as ondas luminosas são:
+          </p>
+          <div class="space-y-2" id="t3q1-opts">
+            <button class="opt-btn" onclick="checkQuiz('t3q1', 0, false)">A) Ondas longitudinais de altíssima frequência.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q1', 1, true)">B) Ondas transversais, permitindo filtrar planos específicos de vibração.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q1', 2, false)">C) Ondas mecânicas que sofrem difração ao atravessar as lentes.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q1', 3, false)">D) Ondas estacionárias que anulam totalmente o efeito Doppler.</button>
+          </div>
+          <div id="t3q1-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: B.</strong> Apenas ondas transversais podem ser polarizadas, pois suas oscilações ocorrem perpendicularmente à direção de propagação.
+          </div>
+        </div>
+
+        <!-- Q2 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 2</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um pulso sonoro gerado no ar ($v_{\text{ar}} = 340\text{ m/s}$) com frequência de $680\text{ Hz}$ incide na superfície de uma piscina e passa a se propagar na água ($v_{\text{água}} = 1\,360\text{ m/s}$). Ao passar do ar para a água, o comprimento de onda desse som:
+          </p>
+          <div class="space-y-2" id="t3q2-opts">
+            <button class="opt-btn" onclick="checkQuiz('t3q2', 0, false)">A) Permanece igual a $0{,}5\text{ m}$, pois o meio não altera o comprimento de onda.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q2', 1, false)">B) Reduz-se à quarta parte, passando para $0{,}125\text{ m}$.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q2', 2, true)">C) Quadruplica, passando de $0{,}5\text{ m}$ para $2{,}0\text{ m}$, enquanto a frequência permanece $680\text{ Hz}$.</button>
+            <button class="opt-btn" onclick="checkQuiz('t3q2', 3, false)">D) Quadruplica, fazendo a frequência subir para $2\,720\text{ Hz}$.</button>
+          </div>
+          <div id="t3q2-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: C.</strong> Na refração, a frequência $f = 680\text{ Hz}$ não muda. Como a velocidade quadruplicou ($340 \to 1360\text{ m/s}$), $\lambda = \frac{v}{f}$ também quadruplica ($0{,}5\text{ m} \to 2{,}0\text{ m}$).
+          </div>
+        </div>
+
+        <!-- Q3 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 3</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Fones de ouvido com cancelamento ativo de ruído possuem microfones externos que captam o barulho ambiente e geram internamente uma onda sonora eletrônica que reduz drasticamente o ruído percebido pelo usuário. Qual fenômeno ondulatório fundamenta essa tecnologia e como as duas ondas devem se encontrar?
+          </p>
+          <button onclick="toggleAns('t3q3-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t3q3-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800">
+            Trata-se da <strong>interferência destrutiva</strong>. O circuito eletrônico gera uma onda sonora com a mesma frequência e amplitude do ruído externo, porém em <strong>oposição de fase</strong> (defasada de $180^\circ$ ou $\lambda/2$), fazendo com que cristas encontrem vales e as amplitudes se anulem.
+          </div>
+        </div>
+
+        <!-- Q4 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 4</div>
+          <p class="text-sm text-slate-800 mb-2">
+            Em um laboratório de Física, quatro situações cotidianas envolvendo ondas são analisadas pelos alunos:
+          </p>
+          <ul class="list-disc pl-6 text-sm text-slate-800 space-y-1 mb-3">
+            <li><strong>(i)</strong> Um morcego emite ondas ultrassônicas que retornam após atingirem um obstáculo para localizar sua presa;</li>
+            <li><strong>(ii)</strong> Uma ponte pênsil entra em oscilações de grande amplitude quando rajadas de vento sopram exatamente na sua frequência natural de vibração;</li>
+            <li><strong>(iii)</strong> Um raio de luz solar atravessa um prisma de vidro e sofre desvio de trajetória ao mudar de meio;</li>
+            <li><strong>(iv)</strong> Astrônomos observam o desvio para o vermelho (redução da frequência aparente) na luz emitida por galáxias que se afastam da Terra.</li>
+          </ul>
+          <p class="text-sm text-slate-800 mb-3">
+            Identifique o fenômeno ondulatório presente em cada item e explique sucintamente o que ocorre com a onda.
+          </p>
+          <button onclick="toggleAns('t3q4-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t3q4-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p><strong>(i) Reflexão:</strong> A onda ultrassônica incide no obstáculo e retorna ao meio de origem (ecolocalização).</p>
+            <p><strong>(ii) Ressonância:</strong> A fonte externa (vento) transfere energia continuamente ao sistema por coincidir com sua frequência natural, amplificando a oscilação.</p>
+            <p><strong>(iii) Refração:</strong> A luz muda de meio de propagação (ar para vidro), alterando sua velocidade e comprimento de onda e sofrendo desvio angular.</p>
+            <p><strong>(iv) Efeito Doppler:</strong> O afastamento relativo entre a fonte luminosa (galáxia) e o observador reduz a frequência aparente recebida.</p>
+          </div>
+        </div>
+
+        <!-- Q5 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 5</div>
+          <p class="text-sm text-slate-800 mb-2">
+            Analise os quatro fenômenos observados em um dia de praia:
+          </p>
+          <ul class="list-disc pl-6 text-sm text-slate-800 space-y-1 mb-3">
+            <li><strong>(i)</strong> As ondas do mar contornam as extremidades de um quebra-mar de pedras e atingem a área protegida atrás dele;</li>
+            <li><strong>(ii)</strong> Ao se aproximarem da parte rasa da areia, as ondas diminuem sua velocidade e mudam o ângulo de avanço;</li>
+            <li><strong>(iii)</strong> Duas ondas vindas de direções diferentes se cruzam formando cristas momentaneamente muito altas;</li>
+            <li><strong>(iv)</strong> Uma onda bate verticalmente em um paredão de concreto e retorna para o mar aberto.</li>
+          </ul>
+          <p class="text-sm text-slate-800 mb-3">
+            Nomeie o fenômeno ondulatório observado em cada situação.
+          </p>
+          <button onclick="toggleAns('t3q5-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t3q5-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p><strong>(i) Difração</strong> (contorno de obstáculo); <strong>(ii) Refração</strong> (variação de profundidade altera a velocidade de propagação); <strong>(iii) Interferência construtiva</strong> (superposição em fase); <strong>(iv) Reflexão</strong> (retorno ao meio de origem).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TÓPICO 4: ESPELHOS ESFÉRICOS E LENTES (4º BIM - FGB 8, MÓD 13)        -->
+    <!-- ===================================================================== -->
+    <section id="topic-4" class="topic-section hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 mb-5">
+        <div class="flex gap-4">
+          <button class="sub-tab active" id="t4-tab-aula" onclick="switchSubTab(4, 'aula')">Simulador Óptico (Espelhos e Lentes) + Aula</button>
+          <button class="sub-tab" id="t4-tab-questoes" onclick="switchSubTab(4, 'questoes')">Questões (5)</button>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">4º Bimestre • FGB 8 • Módulo 13 (pp. 324–330)</span>
+      </div>
+
+      <!-- ABA AULA - TÓPICO 4 -->
+      <div id="t4-content-aula">
+        <!-- BANCO ÓPTICO INTERATIVO COMPLETO (ESPELHOS E LENTES) -->
+        <div class="card-box border-2 border-blue-200">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Laboratório Óptico Interativo • Traçado de Raios Notáveis</span>
+              <h2 class="text-xl font-bold text-slate-900">Banco Óptico: Espelhos Esféricos e Lentes Delgadas</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="opt-type-btns">
+              <button onclick="setOpticalElement('concave')" id="opt-btn-concave" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">Espelho Côncavo</button>
+              <button onclick="setOpticalElement('convex')" id="opt-btn-convex" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">Espelho Convexo</button>
+              <button onclick="setOpticalElement('converging')" id="opt-btn-converging" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">Lente Convergente</button>
+              <button onclick="setOpticalElement('diverging')" id="opt-btn-diverging" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">Lente Divergente</button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 mb-3">
+            Arraste o controle deslizante da <strong>posição do objeto ($p$)</strong> ou clique nos atalhos de posição notável ($p > 2f$, $p = 2f$, $f < p < 2f$, $p = f$, $p < f$) para observar o traçado dos raios e a formação da imagem em tempo real!
+          </p>
+
+          <!-- Botões Rápidos de Posição Notável -->
+          <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
+            <span class="font-bold text-slate-700">Atalhos de Posição:</span>
+            <button onclick="setPresetPos(60)" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 cursor-pointer">Antes de C / 2F ($p = 60\text{ cm}$)</button>
+            <button onclick="setPresetPos(40)" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 cursor-pointer">Sobre C / 2F ($p = 40\text{ cm}$)</button>
+            <button onclick="setPresetPos(30)" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 cursor-pointer">Entre C e F ($p = 30\text{ cm}$)</button>
+            <button onclick="setPresetPos(20)" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 cursor-pointer">Sobre o Foco F ($p = 20\text{ cm}$)</button>
+            <button onclick="setPresetPos(12)" class="px-2.5 py-1 rounded border border-slate-300 bg-slate-50 hover:bg-slate-200 cursor-pointer">Entre F e V/O ($p = 12\text{ cm}$)</button>
+          </div>
+
+          <!-- Sliders -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
+            <div>
+              <label class="font-semibold text-slate-700">Posição do Objeto $p$: <span id="opt-p-val" class="text-blue-700 font-bold">30</span> cm</label>
+              <input type="range" id="opt-p" min="6" max="75" step="1" value="30" oninput="drawOpticalBench()" class="w-full mt-1">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Módulo Distância Focal $|f|$: <span id="opt-f-val" class="text-blue-700 font-bold">20</span> cm</label>
+              <input type="range" id="opt-f" min="12" max="28" step="2" value="20" oninput="drawOpticalBench()" class="w-full mt-1">
+            </div>
+            <div>
+              <label class="font-semibold text-slate-700">Altura do Objeto $o$: <span id="opt-o-val" class="text-blue-700 font-bold">14</span> cm</label>
+              <input type="range" id="opt-o" min="6" max="22" step="1" value="14" oninput="drawOpticalBench()" class="w-full mt-1">
+            </div>
+          </div>
+
+          <!-- Canvas SVG do Banco Óptico -->
+          <div class="svg-frame mb-3 overflow-x-auto">
+            <svg id="optical-svg" viewBox="0 0 760 310" class="w-full max-w-4xl h-auto"></svg>
+          </div>
+
+          <!-- Painel de Diagnóstico da Imagem -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-medium">Posição Imagem ($p'$)</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5" id="opt-out-pline">+60,0 cm</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-medium">Altura Imagem ($i$)</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5" id="opt-out-i">-28,0 cm</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-medium">Aumento Linear ($A$)</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5" id="opt-out-a">-2,00×</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200">
+              <div class="text-blue-700 font-medium">Classificação</div>
+              <div class="text-sm font-bold text-blue-950 mt-0.5" id="opt-out-class">Real, Invertida e Maior</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo Teórico -->
+        <div class="card-box">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">Equação de Gauss e Convenção de Sinais (Espelhos e Lentes)</h2>
+          <div class="math-box-wrap">
+            <div class="math-box">
+              $f = \pm\dfrac{R}{2} \qquad \bigg| \qquad \dfrac{1}{f} = \dfrac{1}{p} + \dfrac{1}{p'} \qquad \bigg| \qquad A = \dfrac{i}{o} = -\dfrac{p'}{p}$
+            </div>
+          </div>
+          <table class="clean-table mt-4">
+            <thead>
+              <tr>
+                <th>Elemento Óptico</th>
+                <th>Foco ($f$)</th>
+                <th>Imagem Real ($p' > 0$)</th>
+                <th>Imagem Virtual ($p' < 0$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Espelho Côncavo / Lente Convergente</strong></td>
+                <td>$f > 0$ (Foco real)</td>
+                <td>Formada por cruzamento efetivo dos raios ($p > f$)</td>
+                <td>Formada por prolongamentos ($p < f$, direita e maior)</td>
+              </tr>
+              <tr>
+                <td><strong>Espelho Convexo / Lente Divergente</strong></td>
+                <td>$f < 0$ (Foco virtual)</td>
+                <td>Nunca forma (para objeto real)</td>
+                <td>Sempre virtual, direita e menor (qualquer $p > 0$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABA QUESTÕES - TÓPICO 4 -->
+      <div id="t4-content-questoes" class="hidden">
+        <!-- Q1 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 1</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Em corredores de supermercados, portarias de prédios e retrovisores externos de automóveis, utilizam-se espelhos esféricos para ampliar o campo visual do observador. Esses espelhos são do tipo:
+          </p>
+          <div class="space-y-2" id="t4q1-opts">
+            <button class="opt-btn" onclick="checkQuiz('t4q1', 0, false)">A) Côncavos, pois conjugam imagens reais e maiores para qualquer posição do objeto.</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q1', 1, true)">B) Convexos, pois conjugam imagens virtuais, direitas e menores, aumentando o campo visual.</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q1', 2, false)">C) Côncavos, com o objeto posicionado exatamente no centro de curvatura.</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q1', 3, false)">D) Convexos, pois concentram todos os raios incidentes em um foco real à frente do espelho.</button>
+          </div>
+          <div id="t4q1-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: B.</strong> O espelho convexo sempre forma imagem virtual, direita e reduzida, o que permite abranger uma área muito maior no mesmo tamanho de moldura.
+          </div>
+        </div>
+
+        <!-- Q2 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 2</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um espelho esférico convexo de raio de curvatura igual a $60\text{ cm}$ é colocado a $30\text{ cm}$ de distância de um objeto luminoso. A posição $p'$ da imagem formada em relação ao vértice do espelho é:
+          </p>
+          <div class="space-y-2" id="t4q2-opts">
+            <button class="opt-btn" onclick="checkQuiz('t4q2', 0, true)">A) $-15\text{ cm}$ (imagem virtual atrás do espelho).</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q2', 1, false)">B) $+15\text{ cm}$ (imagem real à frente do espelho).</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q2', 2, false)">C) $-30\text{ cm}$ (imagem virtual atrás do espelho).</button>
+            <button class="opt-btn" onclick="checkQuiz('t4q2', 3, false)">D) Infinita (imagem imprópria).</button>
+          </div>
+          <div id="t4q2-fb" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Gabarito: A.</strong> Como o espelho é convexo, $f = -\frac{R}{2} = -30\text{ cm}$. Pela equação de Gauss: $\frac{1}{-30} = \frac{1}{30} + \frac{1}{p'} \implies \frac{1}{p'} = -\frac{2}{30} \implies p' = -15\text{ cm}$.
+          </div>
+        </div>
+
+        <!-- Q3 Geral -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 3</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Um dentista utiliza um pequeno espelho côncavo de distância focal $f = 6\text{ cm}$ posicionado a $4\text{ cm}$ de um dente para inspecioná-lo com ampliação. Calcule a posição da imagem $p'$ e o aumento linear transversal $A$, classificando a imagem obtida.
+          </p>
+          <button onclick="toggleAns('t4q3-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t4q3-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p>1. Posição da imagem: $\frac{1}{6} = \frac{1}{4} + \frac{1}{p'} \implies \frac{1}{p'} = \frac{2 - 3}{12} = -\frac{1}{12} \implies p' = \mathbf{-12\text{ cm}}$.</p>
+            <p>2. Aumento transversal: $A = -\frac{p'}{p} = -\frac{-12}{4} = \mathbf{+3}$.</p>
+            <p>3. Classificação: Como $p' < 0$ e $A = +3 > 1$, a imagem é <strong>virtual, direita e 3 vezes maior</strong> que o objeto.</p>
+          </div>
+        </div>
+
+        <!-- Q4 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 4</div>
+          <p class="text-sm text-slate-800 mb-2">
+            Para projetar em um anteparo a imagem ampliada de um filamento luminoso, um estudante utiliza um espelho côncavo cujo raio de curvatura mede $60\text{ cm}$. O filamento possui $4\text{ cm}$ de altura e é posicionado sobre o eixo principal a $45\text{ cm}$ do vértice do espelho.
+          </p>
+          <p class="text-sm text-slate-800 mb-3">
+            <strong>a)</strong> Determine a distância focal do espelho.<br>
+            <strong>b)</strong> Calcule a posição da imagem em relação ao vértice.<br>
+            <strong>c)</strong> Calcule a altura da imagem.<br>
+            <strong>d)</strong> Caracterize a imagem como real ou virtual, direita ou invertida, maior ou menor que o objeto.
+          </p>
+          <button onclick="toggleAns('t4q4-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t4q4-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p><strong>a)</strong> $f = \frac{R}{2} = \frac{60}{2} = \mathbf{30\text{ cm}}$.</p>
+            <p><strong>b)</strong> $\frac{1}{30} = \frac{1}{45} + \frac{1}{p'} \implies \frac{1}{p'} = \frac{3 - 2}{90} = \frac{1}{90} \implies p' = \mathbf{+90\text{ cm}}$.</p>
+            <p><strong>c)</strong> $\frac{i}{o} = -\frac{p'}{p} \implies \frac{i}{4} = -\frac{90}{45} = -2 \implies i = \mathbf{-8\text{ cm}}$ (tamanho de $8\text{ cm}$).</p>
+            <p><strong>d)</strong> Como $p' > 0$ e $i < 0$ com $|i| > o$, a imagem é <strong>real, invertida e maior</strong> que o objeto.</p>
+          </div>
+        </div>
+
+        <!-- Q5 Similar à Avaliação -->
+        <div class="card-box">
+          <div class="text-xs font-bold uppercase text-blue-700 mb-1">Questão 5</div>
+          <p class="text-sm text-slate-800 mb-3">
+            Uma vela acesa de $18\text{ cm}$ de altura é colocada sobre o eixo principal de um espelho côncavo, a uma distância de $36\text{ cm}$ de seu vértice. Sabendo que o espelho possui raio de curvatura igual a $36\text{ cm}$, determine a distância da imagem ao vértice do espelho e descreva suas características (real ou virtual, direita ou invertida, e seu tamanho em relação ao objeto).
+          </p>
+          <button onclick="toggleAns('t4q5-ans')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Ver Resolução</button>
+          <div id="t4q5-ans" class="hidden mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-1">
+            <p>1. Distância focal: $f = \frac{R}{2} = \frac{36}{2} = 18\text{ cm}$.</p>
+            <p>2. Posição da imagem: $\frac{1}{18} = \frac{1}{36} + \frac{1}{p'} \implies \frac{1}{p'} = \frac{2 - 1}{36} = \frac{1}{36} \implies p' = \mathbf{+36\text{ cm}}$.</p>
+            <p>3. Altura e características: $A = -\frac{36}{36} = -1 \implies i = -18\text{ cm}$. Como o objeto está exatamente sobre o centro de curvatura ($p = R = 36\text{ cm}$), a imagem é <strong>real, invertida e de mesmo tamanho ($18\text{ cm}$)</strong> que o objeto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let currentOpticalElement = 'concave';
+
+    function selectTopic(num) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`topic-${i}`).classList.add('hidden');
+        document.getElementById(`btn-topic-${i}`).classList.remove('active');
+      }
+      document.getElementById(`topic-${num}`).classList.remove('hidden');
+      document.getElementById(`btn-topic-${num}`).classList.add('active');
+      if (num === 2) updateSim2();
+      if (num === 4) drawOpticalBench();
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function switchSubTab(topicNum, tabName) {
+      document.getElementById(`t${topicNum}-tab-aula`).classList.remove('active');
+      document.getElementById(`t${topicNum}-tab-questoes`).classList.remove('active');
+      document.getElementById(`t${topicNum}-content-aula`).classList.add('hidden');
+      document.getElementById(`t${topicNum}-content-questoes`).classList.add('hidden');
+
+      document.getElementById(`t${topicNum}-tab-${tabName}`).classList.add('active');
+      document.getElementById(`t${topicNum}-content-${tabName}`).classList.remove('hidden');
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function checkQuiz(prefix, selectedIdx, isCorrect) {
+      const container = document.getElementById(`${prefix}-opts`);
+      const buttons = container.querySelectorAll('button');
+      const correctMap = {
+        't1q1': 0, 't1q2': 1,
+        't2q1': 2, 't2q2': 1,
+        't3q1': 1, 't3q2': 2,
+        't4q1': 1, 't4q2': 0
+      };
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === selectedIdx) {
+          btn.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+        }
+      });
+      if (!isCorrect && correctMap[prefix] !== undefined) {
+        buttons[correctMap[prefix]].classList.add('opt-correct');
+      }
+      const fb = document.getElementById(`${prefix}-fb`);
+      fb.classList.remove('hidden');
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([fb]);
+      }
+    }
+
+    function toggleAns(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([el]);
+      }
+    }
+
+    // Simulador 1: Calorimetria
+    function updateSim1() {
+      const m = parseFloat(document.getElementById('sim1-m').value);
+      const q = parseFloat(document.getElementById('sim1-q').value);
+      const dt = parseFloat(document.getElementById('sim1-dt').value);
+
+      document.getElementById('sim1-m-val').textContent = m;
+      document.getElementById('sim1-q-val').textContent = q;
+      document.getElementById('sim1-dt-val').textContent = dt;
+
+      const c = (q / (m * dt)).toFixed(2).replace('.', ',');
+      const cap = (q / dt).toFixed(1).replace('.', ',');
+      const barWidth = Math.min(280, Math.max(24, (dt / 100) * 280));
+      const tFinal = 20 + dt;
+
+      document.getElementById('sim1-block-txt').textContent = `m = ${m} g`;
+      document.getElementById('sim1-block-dt').textContent = `ΔT = +${dt} °C`;
+      document.getElementById('sim1-bar').setAttribute('width', barWidth);
+      document.getElementById('sim1-bar-lbl').textContent = `20 °C → ${tFinal} °C (ΔT = ${dt} °C)`;
+
+      const resEl = document.getElementById('sim1-res');
+      resEl.innerHTML = `Calor específico calculado: $c = ${c}\\text{ J/(g}\\cdot^\\circ\\text{C)}$ — Capacidade térmica: $C = ${cap}\\text{ J/}^\\circ\\text{C}$`;
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([resEl]);
+      }
+    }
+
+    // Simulador 2: Ondas
+    function updateSim2() {
+      const f = parseFloat(document.getElementById('sim2-f').value);
+      const v = parseFloat(document.getElementById('sim2-v').value);
+      document.getElementById('sim2-f-val').textContent = f.toFixed(1);
+      document.getElementById('sim2-v-val').textContent = v.toFixed(1);
+
+      const lambda = v / f;
+      const period = 1 / f;
+
+      const svg = document.getElementById('sim2-svg');
+      const pxPerMeter = 180;
+      const lambdaPx = Math.max(28, Math.min(360, lambda * pxPerMeter));
+      let d = "M 30 65";
+      for (let x = 30; x <= 570; x += 2) {
+        const y = 65 - 36 * Math.sin((2 * Math.PI * (x - 30)) / lambdaPx);
+        d += ` L ${x} ${y.toFixed(1)}`;
+      }
+      const xEndLambda = Math.min(560, 30 + lambdaPx);
+      svg.innerHTML = `
+        <line x1="25" y1="65" x2="575" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+        <path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="30" y1="18" x2="${xEndLambda}" y2="18" stroke="#dc2626" stroke-width="2"/>
+        <line x1="30" y1="12" x2="30" y2="24" stroke="#dc2626" stroke-width="2"/>
+        <line x1="${xEndLambda}" y1="12" x2="${xEndLambda}" y2="24" stroke="#dc2626" stroke-width="2"/>
+        <text x="${(30 + xEndLambda)/2}" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">λ = ${lambda.toFixed(2).replace('.', ',')} m</text>
+      `;
+
+      const resEl = document.getElementById('sim2-res');
+      resEl.innerHTML = `Comprimento de onda: $\\lambda = ${lambda.toFixed(2).replace('.', ',')}\\text{ m}$ • Período: $T = ${period.toFixed(2).replace('.', ',')}\\text{ s}$`;
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([resEl]);
+      }
+    }
+
+    // Simulador 4: Banco Óptico (Espelhos e Lentes)
+    function setOpticalElement(type) {
+      currentOpticalElement = type;
+      const types = ['concave', 'convex', 'converging', 'diverging'];
+      types.forEach(t => {
+        const btn = document.getElementById(`opt-btn-${t}`);
+        if (t === type) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer";
+        }
+      });
+      drawOpticalBench();
+    }
+
+    function setPresetPos(pVal) {
+      document.getElementById('opt-f').value = 20;
+      document.getElementById('opt-p').value = pVal;
+      drawOpticalBench();
+    }
+
+    function drawArrow(svgParts, x, yBase, yTip, color, label, dashed = false) {
+      const dir = yTip < yBase ? -1 : 1;
+      const headLen = 7;
+      const safeTip = Math.abs(yTip - yBase) < 4 ? yBase + dir * 4 : yTip;
+      const dashAttr = dashed ? 'stroke-dasharray="4,3"' : '';
+      svgParts.push(`<line x1="${x}" y1="${yBase}" x2="${x}" y2="${safeTip}" stroke="${color}" stroke-width="3" ${dashAttr}/>`);
+      svgParts.push(`<polygon points="${x},${safeTip} ${x - 4.5},${safeTip - dir * headLen} ${x + 4.5},${safeTip - dir * headLen}" fill="${color}"/>`);
+      const lblY = dir < 0 ? safeTip - 7 : safeTip + 14;
+      svgParts.push(`<text x="${x}" y="${lblY}" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${label}</text>`);
+    }
+
+    function drawOpticalBench() {
+      const p = parseFloat(document.getElementById('opt-p').value);
+      const fAbs = parseFloat(document.getElementById('opt-f').value);
+      const o = parseFloat(document.getElementById('opt-o').value);
+
+      document.getElementById('opt-p-val').textContent = p;
+      document.getElementById('opt-f-val').textContent = fAbs;
+      document.getElementById('opt-o-val').textContent = o;
+
+      const isMirror = (currentOpticalElement === 'concave' || currentOpticalElement === 'convex');
+      const isConverging = (currentOpticalElement === 'concave' || currentOpticalElement === 'converging');
+      const f = isConverging ? fAbs : -fAbs;
+
+      // Coordenadas SVG: Centro Óptico / Vértice em X = 380, Eixo Principal em Y = 165
+      const cx = 380;
+      const cy = 165;
+      const scaleX = 4.6; // pixels por cm
+      const scaleY = 2.6; // pixels por cm
+
+      const xObj = cx - p * scaleX;
+      const yObjTip = cy - o * scaleY;
+
+      let parts = [];
+      // Fundo zonas Real / Virtual
+      if (isMirror) {
+        parts.push(`<rect x="10" y="10" width="${cx - 10}" height="290" fill="#f8fafc"/>`);
+        parts.push(`<rect x="${cx}" y="10" width="${750 - cx}" height="290" fill="#f1f5f9"/>`);
+        parts.push(`<text x="24" y="28" font-size="10" font-weight="bold" fill="#059669">ZONA REAL (Frente do Espelho)</text>`);
+        parts.push(`<text x="736" y="28" text-anchor="end" font-size="10" font-weight="bold" fill="#7c3aed">ZONA VIRTUAL (Atrás do Espelho)</text>`);
+      } else {
+        parts.push(`<rect x="10" y="10" width="${cx - 10}" height="290" fill="#f8fafc"/>`);
+        parts.push(`<rect x="${cx}" y="10" width="${750 - cx}" height="290" fill="#f0fdf4" fill-opacity="0.55"/>`);
+        parts.push(`<text x="24" y="28" font-size="10" font-weight="bold" fill="#7c3aed">LADO DO OBJETO (Imagem Virtual se p' &lt; 0)</text>`);
+        parts.push(`<text x="736" y="28" text-anchor="end" font-size="10" font-weight="bold" fill="#059669">LADO OPOSTO (Imagem Real se p' &gt; 0)</text>`);
+      }
+
+      // Eixo Principal
+      parts.push(`<line x1="15" y1="${cy}" x2="745" y2="${cy}" stroke="#475569" stroke-width="1.5"/>`);
+
+      // Desenho do Elemento Óptico em X = cx
+      if (currentOpticalElement === 'concave') {
+        parts.push(`<path d="M ${cx - 12} 45 Q ${cx + 14} ${cy}, ${cx - 12} 285" fill="none" stroke="#0f172a" stroke-width="4"/>`);
+        parts.push(`<path d="M ${cx - 8} 45 Q ${cx + 18} ${cy}, ${cx - 8} 285" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>`);
+      } else if (currentOpticalElement === 'convex') {
+        parts.push(`<path d="M ${cx + 12} 45 Q ${cx - 14} ${cy}, ${cx + 12} 285" fill="none" stroke="#0f172a" stroke-width="4"/>`);
+        parts.push(`<path d="M ${cx + 16} 45 Q ${cx - 10} ${cy}, ${cx + 16} 285" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>`);
+      } else if (currentOpticalElement === 'converging') {
+        parts.push(`<path d="M ${cx} 42 Q ${cx + 22} ${cy}, ${cx} 288 Q ${cx - 22} ${cy}, ${cx} 42 Z" fill="#bae6fd" fill-opacity="0.55" stroke="#0284c7" stroke-width="2.5"/>`);
+        parts.push(`<line x1="${cx}" y1="38" x2="${cx}" y2="292" stroke="#0369a1" stroke-width="1" stroke-dasharray="3,3"/>`);
+      } else {
+        parts.push(`<path d="M ${cx - 12} 42 Q ${cx - 2} ${cy}, ${cx - 12} 288 L ${cx + 12} 288 Q ${cx + 2} ${cy}, ${cx + 12} 42 Z" fill="#bae6fd" fill-opacity="0.55" stroke="#0284c7" stroke-width="2.5"/>`);
+        parts.push(`<line x1="${cx}" y1="38" x2="${cx}" y2="292" stroke="#0369a1" stroke-width="1" stroke-dasharray="3,3"/>`);
+      }
+
+      // Pontos Notáveis (V/O, F, C/2F)
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#0f172a"/>`);
+      parts.push(`<text x="${cx + 5}" y="${cy + 14}" font-size="10" font-weight="bold" fill="#0f172a">${isMirror ? 'V' : 'O'}</text>`);
+
+      const xF_left = cx - fAbs * scaleX;
+      const xC_left = cx - 2 * fAbs * scaleX;
+      const xF_right = cx + fAbs * scaleX;
+      const xC_right = cx + 2 * fAbs * scaleX;
+
+      if (isMirror) {
+        const signDir = isConverging ? -1 : 1;
+        const xf = cx + signDir * fAbs * scaleX;
+        const xc = cx + signDir * 2 * fAbs * scaleX;
+        parts.push(`<circle cx="${xf}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xf}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">F</text>`);
+        parts.push(`<circle cx="${xc}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xc}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">C</text>`);
+      } else {
+        parts.push(`<circle cx="${xF_left}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xF_left}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">F</text>`);
+        parts.push(`<circle cx="${xC_left}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xC_left}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">2F</text>`);
+        parts.push(`<circle cx="${xF_right}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xF_right}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">F'</text>`);
+        parts.push(`<circle cx="${xC_right}" cy="${cy}" r="3.5" fill="#dc2626"/><text x="${xC_right}" y="${cy + 15}" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">2F'</text>`);
+      }
+
+      // Desenhar Objeto
+      drawArrow(parts, xObj, cy, yObjTip, "#1d4ed8", "Objeto");
+
+      // Cálculo de Gauss e Traçado de 2 Raios Principais
+      if (Math.abs(p - f) < 0.01) {
+        // Caso Impróprio (p = f em côncavo ou lente convergente)
+        document.getElementById('opt-out-pline').textContent = "∞ (Imprópria)";
+        document.getElementById('opt-out-i').textContent = "Indefinida";
+        document.getElementById('opt-out-a').textContent = "∞";
+        document.getElementById('opt-out-class').textContent = "Imagem Imprópria (Raios Paralelos)";
+
+        // Raio 1: Paralelo -> passa por F
+        parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="${cx}" y2="${yObjTip}" stroke="#ea580c" stroke-width="2"/>`);
+        if (isMirror) {
+          const xf = cx - fAbs * scaleX;
+          const slope1 = (cy - yObjTip) / (xf - cx);
+          parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="20" y2="${yObjTip + slope1 * (20 - cx)}" stroke="#ea580c" stroke-width="2"/>`);
+          // Raio 2: Incide no vértice V com ângulo simétrico
+          parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="${cx}" y2="${cy}" stroke="#059669" stroke-width="2"/>`);
+          const slope2 = (cy - yObjTip) / (cx - xObj);
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="20" y2="${cy - slope2 * (20 - cx)}" stroke="#059669" stroke-width="2"/>`);
+        } else {
+          const xf = cx + fAbs * scaleX;
+          const slope1 = (cy - yObjTip) / (xf - cx);
+          parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="740" y2="${yObjTip + slope1 * (740 - cx)}" stroke="#ea580c" stroke-width="2"/>`);
+          // Raio 2: Passa pelo centro óptico O sem desvio
+          const slope2 = (cy - yObjTip) / (cx - xObj);
+          parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="740" y2="${yObjTip + slope2 * (740 - xObj)}" stroke="#059669" stroke-width="2"/>`);
+        }
+      } else {
+        const pLine = (f * p) / (p - f);
+        const A = -pLine / p;
+        const iVal = A * o;
+
+        const nat = pLine > 0 ? "Real" : "Virtual";
+        const ori = A > 0 ? "Direita" : "Invertida";
+        const tam = Math.abs(A) > 1.01 ? "Maior" : (Math.abs(A) < 0.99 ? "Menor" : "Igual");
+
+        document.getElementById('opt-out-pline').textContent = `${pLine > 0 ? '+' : ''}${pLine.toFixed(1).replace('.', ',')} cm`;
+        document.getElementById('opt-out-i').textContent = `${iVal > 0 ? '+' : ''}${iVal.toFixed(1).replace('.', ',')} cm`;
+        document.getElementById('opt-out-a').textContent = `${A > 0 ? '+' : ''}${A.toFixed(2).replace('.', ',')}×`;
+        document.getElementById('opt-out-class').textContent = `${nat}, ${ori} e ${tam}`;
+
+        // Posição X e Y da Imagem no SVG
+        let xImg;
+        if (isMirror) {
+          xImg = cx - pLine * scaleX; // p' > 0 fica à esquerda (zona real); p' < 0 fica à direita (zona virtual)
+        } else {
+          xImg = cx + pLine * scaleX; // p' > 0 fica à direita (zona real); p' < 0 fica à esquerda (zona virtual)
+        }
+        const yImgTip = cy - iVal * scaleY;
+
+        // Raio 1: Sai paralelo da ponta do objeto até o plano óptico (cx, yObjTip)
+        parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="${cx}" y2="${yObjTip}" stroke="#ea580c" stroke-width="2"/>`);
+
+        if (isMirror) {
+          // Raio refletido passa pelo foco e pela ponta da imagem (ou seu prolongamento)
+          const slope1 = (yImgTip - yObjTip) / (xImg - cx);
+          const xEndReal1 = 20;
+          parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="${xEndReal1}" y2="${yObjTip + slope1 * (xEndReal1 - cx)}" stroke="#ea580c" stroke-width="2"/>`);
+          if (pLine < 0) {
+            // Prolongamento virtual até xImg
+            parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="${xImg}" y2="${yImgTip}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,3"/>`);
+          }
+
+          // Raio 2: Incide no vértice (cx, cy) e reflete simetricamente
+          parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="${cx}" y2="${cy}" stroke="#059669" stroke-width="2"/>`);
+          const slope2 = (yImgTip - cy) / (xImg - cx);
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="${xEndReal1}" y2="${cy + slope2 * (xEndReal1 - cx)}" stroke="#059669" stroke-width="2"/>`);
+          if (pLine < 0) {
+            parts.push(`<line x1="${cx}" y1="${cy}" x2="${xImg}" y2="${yImgTip}" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>`);
+          }
+        } else {
+          // Lente: Raio 1 refrata passando por F' (ou divergindo de F)
+          const slope1 = (yImgTip - yObjTip) / (xImg - cx);
+          const xEndReal1 = 740;
+          parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="${xEndReal1}" y2="${yObjTip + slope1 * (xEndReal1 - cx)}" stroke="#ea580c" stroke-width="2"/>`);
+          if (pLine < 0) {
+            parts.push(`<line x1="${cx}" y1="${yObjTip}" x2="${xImg}" y2="${yImgTip}" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="4,3"/>`);
+          }
+
+          // Raio 2: Passa pelo centro óptico O (cx, cy) sem desvio
+          const slope2 = (cy - yObjTip) / (cx - xObj);
+          parts.push(`<line x1="${xObj}" y1="${yObjTip}" x2="${xEndReal1}" y2="${yObjTip + slope2 * (xEndReal1 - xObj)}" stroke="#059669" stroke-width="2"/>`);
+          if (pLine < 0) {
+            parts.push(`<line x1="${cx}" y1="${cy}" x2="${xImg}" y2="${yImgTip}" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>`);
+          }
+        }
+
+        // Desenhar Imagem se estiver dentro da área visível
+        if (xImg >= 15 && xImg <= 745) {
+          drawArrow(parts, xImg, cy, yImgTip, pLine > 0 ? "#dc2626" : "#7c3aed", `Imagem (${nat})`, pLine < 0);
+        }
+      }
+
+      document.getElementById('optical-svg').innerHTML = parts.join('');
+    }
+
+    // Inicializar simuladores ao carregar
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSim1();
+      updateSim2();
+      drawOpticalBench();
+    });
+  </script>
+</body>
+</html>
